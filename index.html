@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch mod menu</title>
+<meta name="description" content="A hand-drawn mod menu for Geometry Dash: a bot that beats levels by itself, a video maker, hit borders, 29 themes and Sketch Vision. Free, for Windows with Geode.">
+<link rel="icon" type="image/png" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sketch - a hand-drawn mod menu for Geometry Dash">
+<meta property="og:description" content="A bot that beats levels by itself, a video maker, hit borders, 29 themes, and Sketch Vision, which turns the whole game into a notebook drawing.">
+<meta property="og:image" content="https://blueeatswaffles.github.io/sketchmenugd/og.jpg">
+<meta property="og:url" content="https://blueeatswaffles.github.io/sketchmenugd/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2c94c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful mod website, like a kid's doodled school notebook, but tidy
+   IDEA a sketchbook page: ruled paper, red margin, taped photos, sticky notes, marker doodles
+   PICTURE a live before/after slider of Sketch Vision on a real level, taped to the page, with Pencil / Pen / Crayon tabs
+   COLOUR cream paper + blue rules, soft-black ink, marker yellow (buttons, notes), red (underlines), blue (links); night = dark notebook
+   TYPE Cherry Bomb One for headings + Poppins for text
+   LAYOUT laptop: title + downloads left, big slider right; phone: title, slider, buttons, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#faf8f0,#1b1e24);--ink:light-dark(#3a3a3e,#ecebe6);--soft:light-dark(#6a6a70,#b4b6bd);--card:light-dark(#fffefa,#242830);--rule:light-dark(rgba(77,124,210,.20),rgba(120,150,215,.16));--margin:light-dark(rgba(229,83,75,.45),rgba(235,120,115,.40));--yel:#f2c94c;--red:#e5534b;--blue:light-dark(#3566c4,#86aef5);--pink:#f28ab2;--note:light-dark(#fff1a8,#3d3720);--noteink:light-dark(#3a3a3e,#f3ecc8);--tape:light-dark(rgba(242,201,76,.55),rgba(242,201,76,.35))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:linear-gradient(90deg,transparent calc(max(3vw,14px) - 1px),var(--margin) calc(max(3vw,14px) - 1px),var(--margin) calc(max(3vw,14px) + 1px),transparent calc(max(3vw,14px) + 1px)),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px)}
+h1,h2,h3,.disp{font-family:"Cherry Bomb One",Poppins,system-ui,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);text-wrap:balance}
+h3{font-size:24px}
+p{margin:0 0 .8em}
+a{color:var(--blue)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,24px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hand{border:2.5px solid var(--ink);border-radius:255px 18px 225px 16px/16px 225px 18px 255px}
+.taped{position:relative}
+.taped::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:var(--tape);transform:rotate(-3deg);z-index:2}
+.uline{background:linear-gradient(transparent 72%,color-mix(in srgb,var(--red) 55%,transparent) 72% 88%,transparent 88%);padding:0 .1em}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:10px max(5vw,24px) 10px max(5vw,24px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px;border-radius:10px}
+.brand span{font-family:"Cherry Bomb One",sans-serif;font-size:26px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px}
+.links a:hover{text-decoration:underline wavy var(--red) 2px;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:20px/1.1 "Cherry Bomb One",sans-serif;color:#2d2d31;background:var(--yel);border:2.5px solid #2d2d31;border-radius:255px 18px 225px 16px/16px 225px 18px 255px;padding:14px 22px;min-height:48px;cursor:pointer;text-decoration:none;box-shadow:3px 4px 0 #2d2d31;transition:transform .15s}
+.btn:hover{transform:rotate(-1.5deg) scale(1.03)}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 #2d2d31}
+.btn:focus-visible,.tab:focus-visible,.arrow:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--ink);box-shadow:3px 4px 0 var(--ink)}
+.btn small{display:block;font:600 12px/1.2 Poppins,sans-serif;opacity:.8}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(64px,10vw,124px);line-height:.9;position:relative;display:inline-block}
+.boil{display:block;width:100%;height:22px;margin-top:6px}
+.boil path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.boil path:nth-child(2),.boil path:nth-child(3){opacity:0}
+@media (prefers-reduced-motion:no-preference){.boil path{animation:boil .3s steps(1) infinite}.boil path:nth-child(2){animation-delay:-.1s}.boil path:nth-child(3){animation-delay:-.2s}}
+@keyframes boil{0%{opacity:1}33.4%{opacity:0}100%{opacity:0}}
+.lead{font-size:19px;max-width:34em;margin:18px 0 22px}
+.dls{display:flex;flex-wrap:wrap;gap:14px}
+.req{font-size:14px;color:var(--soft);margin-top:14px}
+.status{font-size:14px;min-height:1.6em;margin-top:8px;font-weight:600}
+.svbox{position:relative}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{font:18px/1 "Cherry Bomb One",sans-serif;color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:255px 14px 225px 12px/12px 225px 14px 255px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--yel);color:#2d2d31;border-color:#2d2d31}
+.sv{position:relative;aspect-ratio:16/9;overflow:hidden;background:#222;transform:rotate(.8deg);box-shadow:6px 8px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.sv input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:4px;margin-left:-2px;background:#2d2d31;z-index:2;pointer-events:none}
+.handle svg{position:absolute;top:50%;left:50%;width:46px;height:46px;transform:translate(-50%,-50%)}
+.sv input:focus-visible ~ .handle svg circle{stroke:var(--blue);stroke-width:5}
+.lbl{position:absolute;bottom:10px;z-index:2;font:15px/1 "Cherry Bomb One",sans-serif;background:#fffefa;color:#2d2d31;padding:6px 10px;border-radius:8px;border:2px solid #2d2d31;pointer-events:none}
+.lbl.l{left:10px}
+.lbl.r{right:10px}
+.hint{font-size:14px;color:var(--soft);margin:14px 0 0;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.note{background:var(--note);color:var(--noteink);padding:14px 16px 12px;box-shadow:2px 3px 0 color-mix(in srgb,var(--ink) 20%,transparent);font-size:15px;line-height:1.45}
+.note:nth-child(odd){transform:rotate(-1.2deg)}
+.note:nth-child(even){transform:rotate(1deg)}
+.note b{display:block;font:19px/1.15 "Cherry Bomb One",sans-serif;margin-bottom:4px;font-weight:400}
+.polas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pola{background:var(--card);padding:10px 10px 8px;box-shadow:3px 4px 0 color-mix(in srgb,var(--ink) 18%,transparent);margin:0}
+.pola img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pola figcaption{font:17px/1.2 "Cherry Bomb One",sans-serif;text-align:center;padding-top:8px}
+.pola:nth-child(1){transform:rotate(-2deg)}
+.pola:nth-child(2){transform:rotate(1.5deg)}
+.pola:nth-child(3){transform:rotate(-1deg)}
+.ingame{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.ingame .pola img{aspect-ratio:16/9}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.card{background:var(--card);padding:22px 22px 18px}
+.card p{font-size:15.5px}
+.card img{margin-top:12px;border-radius:6px}
+.small{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.small .card{padding:18px 18px 14px}
+.small h3{font-size:21px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ico{width:30px;height:30px;flex:none}
+.ico *{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.clip{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:center}
+.tv{background:#2d2d31;padding:14px;border-radius:22px 26px 20px 28px}
+.tv video{width:100%;border-radius:10px;aspect-ratio:16/9;background:#faf8f0}
+.shelf{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 22px;margin-top:22px}
+.shelf .pola{flex:0 0 min(260px,72vw);scroll-snap-align:start}
+.shelf .pola:nth-child(odd){transform:rotate(-1.5deg)}
+.shelf .pola:nth-child(even){transform:rotate(1.2deg)}
+.shelf .pola img{aspect-ratio:1550/1120}
+.shelfbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.arrow{width:48px;height:48px;font:22px/1 "Cherry Bomb One",sans-serif;background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:50% 46% 52% 48%;cursor:pointer}
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.get .card h3{font-size:30px}
+.ver{display:inline-block;font:600 13px/1 Poppins,sans-serif;background:var(--yel);color:#2d2d31;padding:6px 10px;border-radius:20px;margin-bottom:10px}
+.get ul{padding-left:20px;margin:6px 0 16px}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);padding:16px;font-size:15px;position:relative}
+.steps li::before{content:counter(s);display:block;font:34px/1 "Cherry Bomb One",sans-serif;color:var(--red);margin-bottom:6px}
+.log{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:22px 0 0;font-size:15.5px}
+.log dt{font:19px/1.35 "Cherry Bomb One",sans-serif;white-space:nowrap}
+.log dd{margin:0}
+details{background:var(--card);padding:14px 18px;margin-top:12px}
+summary{cursor:pointer;font:20px/1.3 "Cherry Bomb One",sans-serif;min-height:28px}
+details p{margin:10px 0 2px;font-size:15.5px}
+footer{border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+footer .brand img{width:56px;height:56px}
+footer p{margin:0;font-size:14px;color:var(--soft)}
+.doodle{position:absolute;pointer-events:none}
+.doodle *{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+@media (max-width:980px){.small{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.polas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.hero,.two,.big,.clip,.get{grid-template-columns:minmax(0,1fr)}.hero .pic{order:2}.hero .txt{order:1}.doodle{display:none}}
+@media (max-width:600px){.notes,.ingame,.small,.steps{grid-template-columns:minmax(0,1fr)}.polas{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%}.lead{font-size:17px}.log{grid-template-columns:minmax(0,1fr);gap:2px}.log dd{margin-bottom:10px}.sv{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="sketch logo" width="40" height="40"><span>sketch</span></a>
+  <div class="links"><a href="#vision">Sketch Vision</a><a href="#features">Features</a><a href="#themes">Themes</a><a href="#get-it">Get it</a><a href="#faq">FAQ</a></div>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div class="txt">
+    <h1>sketch<svg class="boil" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 6 110 18 160 10 S250 8 296 13"/><path d="M5 12 C58 9 112 16 158 12 S248 6 295 15"/><path d="M3 15 C62 7 108 15 162 9 S252 10 297 12"/></svg></h1>
+    <p class="lead">A hand-drawn mod menu for Geometry Dash. A bot that beats levels by itself, a video maker, hit borders, 29 themes, and Sketch Vision, which turns the whole game into a notebook drawing.</p>
+    <div class="dls">
+      <a class="btn" href="sketch-v1.3.1-gd2.2091.zip" download="sketch v1.3.1 (GD 2.2091).zip">Download v1.3.1<small>for GD 2.2091</small></a>
+      <a class="btn alt" href="sketch-v1.2.3-gd2.2081.zip" download="sketch v1.2.3 (GD 2.2081).zip">Download v1.2.3<small>for GD 2.2081</small></a>
+    </div>
+    <p class="req">Windows · needs Geode · free. Press Tab in game to open it.</p>
+  </div>
+  <div class="pic svbox">
+    <div class="tabs" role="group" aria-label="Sketch Vision style">
+      <button class="tab" data-style="pencil" aria-pressed="true">Pencil</button>
+      <button class="tab" data-style="pen" aria-pressed="false">Pen</button>
+      <button class="tab" data-style="crayon" aria-pressed="false">Crayon</button>
+    </div>
+    <div class="sv hand taped" id="sv">
+      <img src="sv-before.jpg" alt="A Geometry Dash level, normal" width="1280" height="720">
+      <img class="after" id="after" src="sv-pencil.jpg" alt="The same level with Sketch Vision" width="1280" height="720">
+      <input type="range" id="pos" min="0" max="100" value="45" aria-label="Slide to compare normal and Sketch Vision">
+      <div class="handle"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="#f2c94c" stroke="#2d2d31" stroke-width="3"/><path d="M15 23 l5 -5 M15 23 l5 5 M31 23 l-5 -5 M31 23 l-5 5" stroke="#2d2d31" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <span class="lbl l">Normal</span><span class="lbl r">Sketch Vision</span>
+    </div>
+    <p class="hint">Drag across the picture. Made with the real Sketch Vision drawing code.</p>
+  </div>
+</div></header>
+
+<section class="band" id="vision" style="position:relative"><div class="wrap">
+  <svg class="doodle" style="right:2%;top:24px;width:70px;height:70px" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 8 L42 27 L62 28 L46 40 L52 60 L35 48 L18 60 L24 40 L8 28 L28 27 Z"/></svg>
+  <div class="two">
+    <div>
+      <h2><span class="uline">Sketch Vision</span></h2>
+      <p class="lead" style="margin-bottom:0">Flip one switch and Geometry Dash looks like it was drawn in your notebook. It works everywhere: levels, the editor and menus.</p>
+      <div class="notes">
+        <div class="note"><b>3 styles</b>Pencil, Pen or Crayon. Pick the one you like.</div>
+        <div class="note"><b>Wiggly lines</b>The lines wiggle like a cartoon. You can turn it off.</div>
+        <div class="note"><b>Easy to read</b>Busy levels keep only their main lines. Bright levels keep their colors.</div>
+        <div class="note"><b>You never get lost</b>Your icon stays clear with a dark outline. Hit borders stay sharp.</div>
+        <div class="note"><b>Videos too</b>The video maker and screenshots keep the drawn look.</div>
+        <div class="note"><b>Just a look</b>It only changes how the game looks. Set a key to turn it on and off.</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin:6px 0 18px">Little things that happen</h3>
+      <div class="polas">
+        <figure class="pola"><img src="fx-chalk.jpg" alt="The player's icon bursts into a puff of chalk dust" loading="lazy"><figcaption>You die: poof!</figcaption></figure>
+        <figure class="pola"><img src="fx-eraser.jpg" alt="An eraser scrubs the spot where you died" loading="lazy"><figcaption>Eraser cleans up</figcaption></figure>
+        <figure class="pola"><img src="fx-star.jpg" alt="A gold star sticker with a smiley face" loading="lazy"><figcaption>You win: gold star</figcaption></figure>
+      </div>
+      <p style="margin-top:18px;font-size:15px">When you die, your icon always turns into chalk dust, no matter which death effect you use. Then a little eraser scrubs the spot. Beat the level and a gold star slaps onto the page.</p>
+    </div>
+  </div>
+  <div class="ingame">
+    <figure class="pola"><img src="ingame-level.jpg" alt="A real in-game screenshot of a purple level drawn with Sketch Vision" loading="lazy"><figcaption>Taken in game</figcaption></figure>
+    <figure class="pola"><img src="ingame-menu.jpg" alt="The Geometry Dash level menu drawn with Sketch Vision" loading="lazy"><figcaption>Menus get drawn too</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <h2><span class="uline">Everything inside</span></h2>
+  <div class="big">
+    <article class="card hand"><h3>Predict</h3><p>Press one button and a bot plays the level all by itself. It tries, dies, goes back a bit and tries again until it wins. Then it plays the whole run again from 0% to make sure. Pick Early, Normal or Late clicks. Save the run as a .gdr or .skm macro, watch it, or turn it into a video. Works on normal and 2-player levels.</p><img src="menu-predict.jpg" alt="The Predict tab in the sketch menu" loading="lazy"></article>
+    <article class="card hand"><h3>Hit borders</h3><p>Your player becomes a tiny dot and every spike, saw and block grows by your size. The dot crashes exactly when it touches a red border, so tight gaps are easy to read. Touching borders join into one clean shape, and a path line shows where you went.</p><img src="menu-hitborders.jpg" alt="Hit borders settings and red borders in a level" loading="lazy"></article>
+  </div>
+  <div class="small">
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><rect x="5" y="9" width="20" height="15" rx="3"/><path d="M15 9V5M11 15h0M19 15h0M11 20h8"/></svg>Bot</h3><p>Macro bot and replay bot, a macro library, and a frame stepper that moves 1 tick at a time.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><path d="M6 6h13l5 5v13H6z M19 6v5h5 M10 17h10M10 21h7"/></svg>Other macros</h3><p>Plays macros from Eclipse, Mega Hack, xdBot, zBot, Prism, yBot 2 and ToastyReplay. It finds them by itself.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><rect x="4" y="8" width="16" height="14" rx="2"/><path d="M20 13l6-3v10l-6-3"/></svg>Video Maker</h3><p>FFmpeg: up to 8K, up to 480 FPS (custom 1000), the level's song or the game's real sound. Built-in: nothing to install.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><rect x="6" y="6" width="18" height="18" rx="2"/><path d="M10 10h10v10H10z" stroke-dasharray="3 3"/></svg>Hitboxes</h3><p>Show hitboxes, on death, only yours, a trail, custom colors and rainbow. Death and click markers too.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><circle cx="15" cy="16" r="10"/><path d="M15 16l5-5M15 6v2"/></svg>Speed</h3><p>Speedhack with presets, slow motion while you hold a key, FPS unlock and lock delta.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M12 13h0M18 13h0M12 18c2 2 4 2 6 0"/></svg>Player</h3><p>Noclip, safe mode, respawn options, jump hack, auto clicker and more.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><path d="M5 8h20M5 15h14M5 22h18"/></svg>Labels</h3><p>FPS, CPS, FPS graph, input display, attempts, clock, cheat indicator and more. Pick the corner and size.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><path d="M15 5l3 6 6 1-4 5 1 7-6-3-6 3 1-7-4-5 6-1z"/></svg>Extra</h3><p>No screen fade, unlock all icons, mute when you click away, screenshots, and handy keys.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="watch"><div class="wrap clip">
+  <div class="tv"><video src="clip.mp4" poster="clip-poster.jpg" autoplay muted loop playsinline aria-label="A short part of the sketch showcase video"></video></div>
+  <div>
+    <h2><span class="uline">See it move</span></h2>
+    <p class="lead">A bit of the sketch showcase video. Watch the whole thing, and see new updates first, on the Sketch Menu channel.</p>
+    <a class="btn alt" href="https://www.youtube.com/@SketchMenuGD">Sketch Menu on YouTube</a>
+  </div>
+</div></section>
+
+<section class="band" id="themes"><div class="wrap">
+  <h2><span class="uline">29 themes + your own</span></h2>
+  <p class="lead" style="margin-bottom:0">Page patterns, neon glow, a pencil-sketch look and bouncy animations. Here are a few:</p>
+  <div class="shelf" id="shelf" tabindex="0" aria-label="Theme pictures, scroll sideways"></div>
+  <div class="shelfbar"><button class="arrow" id="prev" aria-label="Previous themes">&larr;</button><button class="arrow" id="next" aria-label="Next themes">&rarr;</button><span style="font-size:14px;color:var(--soft)">Also: Paper, Toast, Mint, Lava, Graph Paper, Cardboard, Matcha, Grape Soda, Sunset, Arctic, Forest, Coffee, Bumblebee, Comic, Ink, Lavender, Rose Gold and Custom.</span></div>
+</div></section>
+
+<section class="band" id="get-it"><div class="wrap">
+  <h2><span class="uline">Get sketch</span></h2>
+  <p class="lead" style="margin-bottom:0">Pick the one that matches your game. Each zip has the mod and a "How to install" note inside.</p>
+  <div class="get">
+    <article class="card hand"><span class="ver">Newest</span><h3>v1.3.1 for GD 2.2091</h3><ul><li>Geometry Dash 2.2091 on Windows</li><li>Geode 6 (6.1.0 or newer)</li><li>Everything on this page, Sketch Vision included</li></ul><a class="btn" href="sketch-v1.3.1-gd2.2091.zip" download="sketch v1.3.1 (GD 2.2091).zip">Download v1.3.1</a></article>
+    <article class="card hand"><span class="ver" style="background:var(--card);border:2px solid var(--ink);color:var(--ink)">Older game</span><h3>v1.2.3 for GD 2.2081</h3><ul><li>Geometry Dash 2.2081 on Windows</li><li>Geode 5 (5.11.2 or newer)</li><li>The last version for 2.2081. No Sketch Vision yet</li></ul><a class="btn alt" href="sketch-v1.2.3-gd2.2081.zip" download="sketch v1.2.3 (GD 2.2081).zip">Download v1.2.3</a></article>
+  </div>
+  <ol class="steps">
+    <li class="hand">Install Geode from <a href="https://geode-sdk.org">geode-sdk.org</a> if you don't have it.</li>
+    <li class="hand">Download the zip for your game and unzip it.</li>
+    <li class="hand">Open your Geometry Dash folder, then geode, then mods.</li>
+    <li class="hand">Drop blueeatswaffles.sketch.geode in there. Don't rename it.</li>
+    <li class="hand">Start the game, open a level and press Tab.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="changes"><div class="wrap">
+  <h2><span class="uline">What's new</span></h2>
+  <dl class="log">
+    <dt>v1.3.1</dt><dd>Chalk-dust deaths, no icon over the pause menu, and Sketch Vision in videos and screenshots.</dd>
+    <dt>v1.2.11</dt><dd>Eraser when you die, gold star sticker when you win.</dd>
+    <dt>v1.2.10</dt><dd>Your icon stays clear with a dark outline. Hit borders and hitboxes stay sharp.</dd>
+    <dt>v1.2.9</dt><dd>Pen and Crayon styles. Bright levels keep their colors.</dd>
+    <dt>v1.2.8</dt><dd>Sketch Vision is here.</dd>
+    <dt>v1.2.4</dt><dd>Moved to Geometry Dash 2.2091 and Geode 6.</dd>
+    <dt>v1.2.3</dt><dd>Hit borders that touch join into one clean shape. Last version for 2.2081.</dd>
+  </dl>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <h2><span class="uline">Questions</span></h2>
+  <details><summary>How do I open the menu?</summary><p>Press Tab in game. You can change the key in the menu under Extra, or in Geode's settings for sketch.</p></details>
+  <details><summary>Which version do I need?</summary><p>On Geometry Dash 2.2091, get v1.3.1. Still on 2.2081, get v1.2.3. The wrong one won't load.</p></details>
+  <details><summary>Does Sketch Vision change the game?</summary><p>No. It only changes how things look. Your progress and safe mode work the same.</p></details>
+  <details><summary>Why does my icon have an outline?</summary><p>So you never lose it in busy levels. It goes away when a menu covers the level.</p></details>
+  <details><summary>Do I need FFmpeg for videos?</summary><p>Only for the FFmpeg renderer (the best one, with music). The Built-in renderer needs nothing. The Setup report in the Render tab helps you.</p></details>
+  <details><summary>Something broke. What do I do?</summary><p>Take sketch out of the mods folder and try again with just sketch. Then tell BlueEatsWaffles which mods you use and what happened.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="sketch logo" width="56" height="56"><span>sketch</span></a>
+  <p>Made by BlueEatsWaffles · <a href="https://www.youtube.com/@SketchMenuGD">Sketch Menu (@SketchMenuGD) on YouTube</a></p>
+  <p>Not made by or connected to RobTop Games.</p>
+</div></footer>
+
+<script>
+{
+  const themes = ['Sketch', 'Midnight', 'Neon', 'Blueprint', 'Chalkboard', 'Sakura', 'Galaxy', 'Terminal', 'Vaporwave', 'Bubblegum', 'Ocean', 'Sticky Note'];
+  const shelf = document.getElementById('shelf');
+  shelf.innerHTML = themes.map(n => '<figure class="pola"><img src="theme-' + n.toLowerCase().replace(' ', '-') + '.jpg" alt="The sketch menu in the ' + n + ' theme" loading="lazy"><figcaption>' + n + '</figcaption></figure>').join('');
+  const step = dir => {
+    const card = shelf.querySelector('.pola');
+    const w = card ? card.getBoundingClientRect().width + 22 : 280;
+    shelf.scrollBy({left: dir * w * 2, behavior: 'smooth'});
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  shelf.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+
+  const sv = document.getElementById('sv');
+  const pos = document.getElementById('pos');
+  const setPos = () => sv.style.setProperty('--pos', pos.value + '%');
+  pos.addEventListener('input', setPos);
+  setPos();
+  const after = document.getElementById('after');
+  const tabs = document.querySelectorAll('.tab');
+  ['pen', 'crayon'].forEach(s => { const i = new Image(); i.src = 'sv-' + s + '.jpg'; });
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(o => o.setAttribute('aria-pressed', String(o === t)));
+    after.src = 'sv-' + t.dataset.style + '.jpg';
+    after.alt = 'The same level with Sketch Vision, ' + t.textContent + ' style';
+  }));
+
+}
+</script>
+</body>
+</html>
