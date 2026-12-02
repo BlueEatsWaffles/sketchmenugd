@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sketch mod menu</title>
-<meta name="description" content="A hand-drawn mod menu for Geometry Dash: a bot that beats levels by itself, a video maker, hit borders, 29 themes and Sketch Vision. Free, for Windows with Geode.">
+<meta name="description" content="A hand-drawn mod menu for Geometry Dash: a bot that beats levels by itself, a video maker, hit borders, 30 themes and Sketch Vision. Free, for Windows with Geode.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="sketch - a hand-drawn mod menu for Geometry Dash">
-<meta property="og:description" content="A bot that beats levels by itself, a video maker, hit borders, 29 themes, and Sketch Vision, which turns the whole game into a notebook drawing.">
+<meta property="og:description" content="A bot that beats levels by itself, a video maker, hit borders, 30 themes, and Sketch Vision, which turns the whole game into a notebook drawing.">
 <meta property="og:image" content="https://blueeatswaffles.github.io/sketchmenugd/og.jpg">
 <meta property="og:url" content="https://blueeatswaffles.github.io/sketchmenugd/">
 <meta name="twitter:card" content="summary_large_image">
@@ -134,23 +134,48 @@ footer .brand img{width:56px;height:56px}
 footer p{margin:0;font-size:14px;color:var(--soft)}
 .doodle{position:absolute;pointer-events:none}
 .doodle *{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.bh{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,48px);align-items:center;background:radial-gradient(120% 90% at 70% 60%,#1d1036 0%,#0b0716 55%,#06040d 100%);color:#fff6ec;padding:clamp(22px,4vw,44px);border-color:#9a6bff;box-shadow:0 0 0 3px rgba(154,107,255,.25),0 0 40px rgba(255,123,46,.25),6px 8px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.bh h2{color:#fff6ec;font-size:clamp(40px,5.6vw,64px)}
+.bh h2 .glow{background:linear-gradient(90deg,#ffd9a0,#ff7b2e 55%,#9a6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bh .lead{color:#efe4ff;font-size:18px;margin:14px 0 16px}
+.bh ul{margin:0 0 20px;padding-left:20px;color:#d8ccf2;font-size:15.5px}
+.bh li{margin-bottom:4px}
+.bh .ver{background:#ffa94d;color:#1a0b05}
+.bh .fine{font-size:13.5px;color:#b7a6d9;margin:14px 0 0}
+.bh a{color:#ffc78a}
+.bh .btn{background:linear-gradient(180deg,#ffbe6e,#ff7b2e);color:#1a0b05;border-color:#1a0b05;box-shadow:0 0 22px rgba(255,123,46,.55),3px 4px 0 #1a0b05}
+.bh .btn[aria-disabled=true]{background:#3f2775;color:#efe4ff;border-color:#9a6bff;box-shadow:3px 4px 0 #000;cursor:default}
+.bhvid{position:relative;border-radius:18px;overflow:hidden;border:2.5px solid #9a6bff;box-shadow:0 0 30px rgba(154,107,255,.35);transform:rotate(-.8deg)}
+.bhvid video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#06040d}
+.bhvid .lbl{background:#1a1233;color:#ffebd6;border-color:#9a6bff}
+@media (max-width:860px){.bh{grid-template-columns:minmax(0,1fr)}.bhvid{order:-1;transform:none}}
 @media (max-width:980px){.small{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.polas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.hero,.two,.big,.clip,.get{grid-template-columns:minmax(0,1fr)}.hero .pic{order:2}.hero .txt{order:1}.doodle{display:none}}
 @media (max-width:600px){.notes,.ingame,.small,.steps{grid-template-columns:minmax(0,1fr)}.polas{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%}.lead{font-size:17px}.log{grid-template-columns:minmax(0,1fr);gap:2px}.log dd{margin-bottom:10px}.sv{transform:none}}
+/* music: the sketch menu theme, looping quietly; a sticky-note button turns it on/off */
+.music{position:fixed;right:16px;bottom:16px;z-index:30;font:400 1rem/1 "Cherry Bomb One",system-ui,sans-serif;color:var(--noteink);background:var(--yel);border:2px solid var(--ink);border-radius:999px;padding:10px 16px 11px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transform:rotate(-2deg);transition:transform .15s}
+.music:hover{transform:rotate(1deg) scale(1.05)}
+.music:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.music:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.music[aria-pressed=false]{background:var(--card);color:var(--ink)}
+.music .nt{display:inline-block}
+.music[aria-pressed=true] .nt{animation:bop 1s ease-in-out infinite}
+@keyframes bop{50%{transform:translateY(-3px) rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.music[aria-pressed=true] .nt{animation:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="logo.png" alt="sketch logo" width="40" height="40"><span>sketch</span></a>
-  <div class="links"><a href="#vision">Sketch Vision</a><a href="#features">Features</a><a href="#themes">Themes</a><a href="#get-it">Get it</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#vision">Sketch Vision</a><a href="#features">Features</a><a href="#themes">Themes</a><a href="#black-hole">Black Hole</a><a href="#get-it">Get it</a><a href="#faq">FAQ</a></div>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
   <div class="txt">
     <h1>sketch<svg class="boil" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 6 110 18 160 10 S250 8 296 13"/><path d="M5 12 C58 9 112 16 158 12 S248 6 295 15"/><path d="M3 15 C62 7 108 15 162 9 S252 10 297 12"/></svg></h1>
-    <p class="lead">A hand-drawn mod menu for Geometry Dash. A bot that beats levels by itself, a video maker, hit borders, 29 themes, and Sketch Vision, which turns the whole game into a notebook drawing.</p>
+    <p class="lead">A hand-drawn mod menu for Geometry Dash. A bot that beats levels by itself, a video maker, hit borders, 30 themes, and Sketch Vision, which turns the whole game into a notebook drawing.</p>
     <div class="dls">
-      <a class="btn" href="sketch-v1.3.1-gd2.2091.zip" download="sketch v1.3.1 (GD 2.2091).zip">Download v1.3.1<small>for GD 2.2091</small></a>
+      <a class="btn" href="sketch-v1.40-gd2.2091.zip" download="sketch v1.40 (GD 2.2091).zip">Download v1.40<small>for GD 2.2091</small></a>
       <a class="btn alt" href="sketch-v1.2.3-gd2.2081.zip" download="sketch v1.2.3 (GD 2.2081).zip">Download v1.2.3<small>for GD 2.2081</small></a>
     </div>
     <p class="req">Windows · needs Geode · free. Press Tab in game to open it.</p>
@@ -206,7 +231,7 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
 <section class="band" id="features"><div class="wrap">
   <h2><span class="uline">Everything inside</span></h2>
   <div class="big">
-    <article class="card hand"><h3>Predict</h3><p>Press one button and a bot plays the level all by itself. It tries, dies, goes back a bit and tries again until it wins. Then it plays the whole run again from 0% to make sure. Pick Early, Normal or Late clicks. Save the run as a .gdr or .skm macro, watch it, or turn it into a video. Works on normal and 2-player levels.</p><img src="menu-predict.jpg" alt="The Predict tab in the sketch menu" loading="lazy"></article>
+    <article class="card hand"><h3>Pathfinder</h3><p>Press one button and a bot finds a way through the level all by itself. It tries, dies, goes back a bit and tries again until it wins, even in wave spam and fast-click parts, and it goes back further if it took a wrong turn. Then it plays the whole run again from 0% to make sure, and asks if you want to save it. Pick Early, Normal or Late clicks. Save the run as a .gdr or .skm macro, watch it, or turn it into a video. Works on normal and 2-player levels.</p><img src="menu-predict.jpg" alt="The Pathfinder tab in the sketch menu" loading="lazy"></article>
     <article class="card hand"><h3>Hit borders</h3><p>Your player becomes a tiny dot and every spike, saw and block grows by your size. The dot crashes exactly when it touches a red border, so tight gaps are easy to read. Touching borders join into one clean shape, and a path line shows where you went.</p><img src="menu-hitborders.jpg" alt="Hit borders settings and red borders in a level" loading="lazy"></article>
   </div>
   <div class="small">
@@ -231,17 +256,35 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
 </div></section>
 
 <section class="band" id="themes"><div class="wrap">
-  <h2><span class="uline">29 themes + your own</span></h2>
+  <h2><span class="uline">30 themes + your own</span></h2>
   <p class="lead" style="margin-bottom:0">Page patterns, neon glow, a pencil-sketch look and bouncy animations. Here are a few:</p>
   <div class="shelf" id="shelf" tabindex="0" aria-label="Theme pictures, scroll sideways"></div>
-  <div class="shelfbar"><button class="arrow" id="prev" aria-label="Previous themes">&larr;</button><button class="arrow" id="next" aria-label="Next themes">&rarr;</button><span style="font-size:14px;color:var(--soft)">Also: Paper, Toast, Mint, Lava, Graph Paper, Cardboard, Matcha, Grape Soda, Sunset, Arctic, Forest, Coffee, Bumblebee, Comic, Ink, Lavender, Rose Gold and Custom.</span></div>
+  <div class="shelfbar"><button class="arrow" id="prev" aria-label="Previous themes">&larr;</button><button class="arrow" id="next" aria-label="Next themes">&rarr;</button><span style="font-size:14px;color:var(--soft)">Also: Paper, Toast, Mint, Lava, Graph Paper, Cardboard, Matcha, Grape Soda, Sunset, Arctic, Forest, Coffee, Bumblebee, Comic, Ink, Lavender, Rose Gold, Custom and Black Hole (below).</span></div>
+</div></section>
+
+<section class="band" id="black-hole"><div class="wrap">
+  <div class="bh hand">
+    <div>
+      <span class="ver">New &middot; Free</span>
+      <h2>The <span class="glow">Black Hole</span> theme</h2>
+      <p class="lead">A real black hole lives on your menu page. Stars fall in and stretch like spaghetti, the glowing disk spins, light bends over the top, and every few seconds a comet gets eaten with a flash.</p>
+      <ul>
+        <li>Try it free for 15 seconds first: Themes tab, click the Black Hole card</li>
+        <li>Free! Get the code in the sketch Discord. Comes with sketch v1.40 or newer</li>
+        <li>Unlock it once and it stays yours</li>
+      </ul>
+      <a class="btn" id="bhdiscord" href="#black-hole" target="_blank" rel="noopener">Get it free on Discord</a>
+      <p class="fine">Join the sketch Discord and find the Black Hole code. Then in sketch: Themes, Black Hole card, type the code, Unlock. Keep the code to yourself: whoever shares it with others will face consequences.</p>
+    </div>
+    <div class="bhvid"><video id="bhvideo" src="blackhole.mp4" poster="blackhole-poster.jpg" autoplay muted loop playsinline aria-label="The Black Hole theme's animated page"></video><span class="lbl l">Moving, live in the menu</span></div>
+  </div>
 </div></section>
 
 <section class="band" id="get-it"><div class="wrap">
   <h2><span class="uline">Get sketch</span></h2>
   <p class="lead" style="margin-bottom:0">Pick the one that matches your game. Each zip has the mod and a "How to install" note inside.</p>
   <div class="get">
-    <article class="card hand"><span class="ver">Newest</span><h3>v1.3.1 for GD 2.2091</h3><ul><li>Geometry Dash 2.2091 on Windows</li><li>Geode 6 (6.1.0 or newer)</li><li>Everything on this page, Sketch Vision included</li></ul><a class="btn" href="sketch-v1.3.1-gd2.2091.zip" download="sketch v1.3.1 (GD 2.2091).zip">Download v1.3.1</a></article>
+    <article class="card hand"><span class="ver">Newest</span><h3>v1.40 for GD 2.2091</h3><ul><li>Geometry Dash 2.2091 on Windows</li><li>Geode 6 (6.1.0 or newer)</li><li>Everything on this page: Pathfinder, Sketch Vision and the Black Hole theme</li></ul><a class="btn" href="sketch-v1.40-gd2.2091.zip" download="sketch v1.40 (GD 2.2091).zip">Download v1.40</a></article>
     <article class="card hand"><span class="ver" style="background:var(--card);border:2px solid var(--ink);color:var(--ink)">Older game</span><h3>v1.2.3 for GD 2.2081</h3><ul><li>Geometry Dash 2.2081 on Windows</li><li>Geode 5 (5.11.2 or newer)</li><li>The last version for 2.2081. No Sketch Vision yet</li></ul><a class="btn alt" href="sketch-v1.2.3-gd2.2081.zip" download="sketch v1.2.3 (GD 2.2081).zip">Download v1.2.3</a></article>
   </div>
   <ol class="steps">
@@ -256,6 +299,7 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
 <section class="band" id="changes"><div class="wrap">
   <h2><span class="uline">What's new</span></h2>
   <dl class="log">
+    <dt>v1.40</dt><dd>Predict is now Pathfinder and handles wave spam, fast clicks and wrong turns. New Black Hole theme, lots of bug fixes.</dd>
     <dt>v1.3.1</dt><dd>Chalk-dust deaths, no icon over the pause menu, and Sketch Vision in videos and screenshots.</dd>
     <dt>v1.2.11</dt><dd>Eraser when you die, gold star sticker when you win.</dd>
     <dt>v1.2.10</dt><dd>Your icon stays clear with a dark outline. Hit borders and hitboxes stay sharp.</dd>
@@ -269,10 +313,12 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
 <section class="band" id="faq"><div class="wrap">
   <h2><span class="uline">Questions</span></h2>
   <details><summary>How do I open the menu?</summary><p>Press Tab in game. You can change the key in the menu under Extra, or in Geode's settings for sketch.</p></details>
-  <details><summary>Which version do I need?</summary><p>On Geometry Dash 2.2091, get v1.3.1. Still on 2.2081, get v1.2.3. The wrong one won't load.</p></details>
+  <details><summary>Which version do I need?</summary><p>On Geometry Dash 2.2091, get v1.40. Still on 2.2081, get v1.2.3. The wrong one won't load.</p></details>
   <details><summary>Does Sketch Vision change the game?</summary><p>No. It only changes how things look. Your progress and safe mode work the same.</p></details>
   <details><summary>Why does my icon have an outline?</summary><p>So you never lose it in busy levels. It goes away when a menu covers the level.</p></details>
   <details><summary>Do I need FFmpeg for videos?</summary><p>Only for the FFmpeg renderer (the best one, with music). The Built-in renderer needs nothing. The Setup report in the Render tab helps you.</p></details>
+  <details><summary>Is sketch still free?</summary><p>Yes, all of it. Even the Black Hole theme: its code is free in the sketch Discord.</p></details>
+  <details><summary>Where do I get the Black Hole code?</summary><p>In the sketch Discord. Join with the <a href="#black-hole">Get it free on Discord</a> button, find the code, then in sketch open Themes, click the Black Hole card, type the code and press Unlock.</p></details>
   <details><summary>Something broke. What do I do?</summary><p>Take sketch out of the mods folder and try again with just sketch. Then tell BlueEatsWaffles which mods you use and what happened.</p></details>
 </div></section>
 
@@ -282,8 +328,24 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
   <p>Not made by or connected to RobTop Games.</p>
 </div></footer>
 
+<audio id="bgm" src="sketch-menu-theme.mp3" loop preload="auto"></audio>
+<button class="music" id="musicbtn" type="button" aria-pressed="false" aria-label="Music"><span class="nt">&#9835;</span> <span id="musictxt">music off</span></button>
 <script>
 {
+  // ===== Black Hole: paste your Discord invite link between the quotes =====
+  const DISCORD_LINK = 'https://discord.gg/HeBBxetzA5';
+  const disc = document.getElementById('bhdiscord');
+  if (DISCORD_LINK.startsWith('https://')) {
+    disc.href = DISCORD_LINK;
+  } else {
+    disc.setAttribute('aria-disabled', 'true');
+    disc.removeAttribute('target');
+    disc.textContent = 'Discord link coming soon';
+    disc.addEventListener('click', e => e.preventDefault());
+  }
+  const bhv = document.getElementById('bhvideo');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bhv.removeAttribute('autoplay'); bhv.pause(); }
+
   const themes = ['Sketch', 'Midnight', 'Neon', 'Blueprint', 'Chalkboard', 'Sakura', 'Galaxy', 'Terminal', 'Vaporwave', 'Bubblegum', 'Ocean', 'Sticky Note'];
   const shelf = document.getElementById('shelf');
   shelf.innerHTML = themes.map(n => '<figure class="pola"><img src="theme-' + n.toLowerCase().replace(' ', '-') + '.jpg" alt="The sketch menu in the ' + n + ' theme" loading="lazy"><figcaption>' + n + '</figcaption></figure>').join('');
@@ -312,6 +374,42 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
     after.src = 'sv-' + t.dataset.style + '.jpg';
     after.alt = 'The same level with Sketch Vision, ' + t.textContent + ' style';
   }));
+
+
+  // ===== music: loops forever at 70% volume. Browsers only allow sound after the visitor
+  // clicks, taps or presses a key, so if it can't start by itself it starts on the first one.
+  const bgm = document.getElementById('bgm');
+  const mbtn = document.getElementById('musicbtn');
+  const mtxt = document.getElementById('musictxt');
+  bgm.volume = 0.7;
+  let wantMusic = true;
+  try { wantMusic = localStorage.getItem('sketch-music') !== 'off'; } catch (e) {}
+  const showMusic = () => {
+    const on = !bgm.paused;
+    mbtn.setAttribute('aria-pressed', String(on));
+    mtxt.textContent = on ? 'music on' : 'music off';
+  };
+  const startMusic = () => bgm.play().then(showMusic).catch(showMusic);
+  const firstTouch = e => {
+    if (e.target.closest && e.target.closest('#musicbtn')) return;
+    ['pointerdown', 'keydown', 'touchstart'].forEach(k => removeEventListener(k, firstTouch, true));
+    if (wantMusic && bgm.paused) startMusic();
+  };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(k => addEventListener(k, firstTouch, true));
+  bgm.addEventListener('play', showMusic);
+  bgm.addEventListener('pause', showMusic);
+  mbtn.addEventListener('click', () => {
+    wantMusic = bgm.paused;
+    try { localStorage.setItem('sketch-music', wantMusic ? 'on' : 'off'); } catch (e) {}
+    if (wantMusic) startMusic(); else bgm.pause();
+  });
+  // pause while the tab is hidden, carry on when it comes back
+  let hiddenPause = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !bgm.paused) { hiddenPause = true; bgm.pause(); }
+    else if (!document.hidden && hiddenPause) { hiddenPause = false; if (wantMusic) startMusic(); }
+  });
+  if (wantMusic) startMusic();
 
 }
 </script>
