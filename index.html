@@ -151,7 +151,7 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
 @media (max-width:860px){.bh{grid-template-columns:minmax(0,1fr)}.bhvid{order:-1;transform:none}}
 @media (max-width:980px){.small{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.polas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.hero,.two,.big,.clip,.get{grid-template-columns:minmax(0,1fr)}.hero .pic{order:2}.hero .txt{order:1}.doodle{display:none}}
-@media (max-width:600px){.notes,.ingame,.small,.steps{grid-template-columns:minmax(0,1fr)}.polas{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%}.lead{font-size:17px}.log{grid-template-columns:minmax(0,1fr);gap:2px}.log dd{margin-bottom:10px}.sv{transform:none}}
+@media (max-width:600px){.notes,.ingame,.small,.steps{grid-template-columns:minmax(0,1fr)}.polas{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;flex:none}.lead{font-size:17px}.log{grid-template-columns:minmax(0,1fr);gap:2px}.log dd{margin-bottom:10px}.sv{transform:none}}
 /* music: the sketch menu theme, looping quietly; a sticky-note button turns it on/off */
 /* v1.45: every Sketch Vision look, the secret Dimension Rift, accounts */
 .tabs.scroll{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 10px;margin:0 -4px 6px;scrollbar-width:thin}
@@ -210,7 +210,7 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="logo.png" alt="sketch logo" width="40" height="40"><span>sketch</span></a>
-  <div class="links"><a href="#vision">Sketch Vision</a><a href="#features">Features</a><a href="#themes">Themes</a><a href="#black-hole">Black Hole</a><a href="#accounts">Accounts</a><a href="#get-it">Get it</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#vision">Sketch Vision</a><a href="#features">Features</a><a href="#practice">Practice</a><a href="#themes">Themes</a><a href="#black-hole">Black Hole</a><a href="#accounts">Accounts</a><a href="#get-it">Get it</a><a href="#faq">FAQ</a></div>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
@@ -218,11 +218,11 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
     <h1>sketch<svg class="boil" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 6 110 18 160 10 S250 8 296 13"/><path d="M5 12 C58 9 112 16 158 12 S248 6 295 15"/><path d="M3 15 C62 7 108 15 162 9 S252 10 297 12"/></svg></h1>
     <p class="lead">A hand-drawn mod menu for Geometry Dash. A bot that beats levels by itself, a video maker, hit borders, 30 themes, and Sketch Vision, which turns the whole game into a notebook drawing (or chalk, neon, pixels, manga and more).</p>
     <div class="dls">
-      <a class="btn" href="sketch-v1.45-gd2.2091.zip" download="sketch v1.45 (GD 2.2091).zip">Download v1.45<small>for GD 2.2091</small></a>
-      <a class="btn alt" href="sketch-v1.2.3-gd2.2081.zip" download="sketch v1.2.3 (GD 2.2081).zip">Download v1.2.3<small>for GD 2.2081</small></a>
+      <a class="btn" href="sketch-v1.501-gd2.2091.zip" download="sketch v1.501 (GD 2.2091).zip">Download v1.501<small>for GD 2.2091</small></a>
+      <a class="btn alt" href="sketch-v1.501-gd2.2081.zip" download="sketch v1.501 (GD 2.2081).zip">Download v1.501<small>for GD 2.2081</small></a>
     </div>
     <p class="req">Windows · needs Geode · free. Press Tab in game to open it.</p>
-    <p class="soon"><b>New in v1.45:</b> accounts, Discord roles and 12 new Sketch Vision looks. <a href="#changes">See what's new</a></p>
+    <p class="soon"><b>New in v1.501:</b> a Practice tab (death map, ghost race, practice coach), photo mode and beat drawing. And now the newest sketch works on 2.2081 too. <a href="#practice">See what's new</a></p>
   </div>
   <div class="pic svbox">
     <div class="tabs scroll" id="svtabs" role="group" aria-label="Sketch Vision look"></div>
@@ -303,6 +303,23 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
   </div>
 </div></section>
 
+<section class="band" id="practice"><div class="wrap">
+  <h2><span class="uline">Practice tools</span> <span class="tag">new in v1.501</span></h2>
+  <p class="lead" style="margin-bottom:0">A new Practice tab to help you actually beat that level, plus photo mode for nice pictures of it.</p>
+  <div class="big">
+    <article class="card hand"><h3>Death map</h3><p>sketch counts where you die on every level. Red marks on the progress bar show your worst spots (yellow = a few deaths, red = lots), and a little bracket points at your hardest part. The Practice tab shows it as a chart too.</p><img src="new-deathmap.jpg" alt="A progress bar with red marks where you die the most, and the hardest part marked" loading="lazy"></article>
+    <article class="card hand"><h3>Ghost race</h3><p>Your best run from the start (normal mode, no hacks) becomes a see-through ghost of your icon. Next time it plays next to you, with a timer that says how many seconds ahead or behind you are. Beat it and you get a new ghost.</p><img src="new-ghost.jpg" alt="Your cube racing a see-through ghost cube, 0.15 seconds ahead" loading="lazy"></article>
+    <article class="card hand"><h3>Practice coach</h3><p>Attempts, time played, your best run and your hardest part for every level, with tips like "you're getting better" or "take a short break". Play any level for 5 minutes a day to keep your daily streak going.</p><img src="new-coach.jpg" alt="The Practice tab with the coach, a daily streak and a death chart" loading="lazy"></article>
+    <article class="card hand"><h3>Photo mode</h3><p>Press F10 and the level freezes. The game's buttons and bars hide, you can zoom in and move around, pick any Sketch Vision look, and save a picture up to 4 times bigger than your screen. You can only zoom into what's already on screen, so it can't be used to look ahead.</p><img src="new-photo.jpg" alt="Photo mode zoomed in on a level in the Neon look, with the photo bar" loading="lazy"></article>
+  </div>
+  <div class="small">
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><path d="M11 22V8l12-3v14"/><circle cx="8" cy="22" r="3"/><circle cx="20" cy="19" r="3"/></svg>Beat drawing</h3><p>Sketch Vision listens to the song. On every beat the lines jump, get thicker and wobble.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><path d="M7 15a8 8 0 1 0 3-6.2"/><path d="M6 5v5h5"/></svg>Instant replay</h3><p>sketch keeps recording in the background. Press F11 and the last 30 seconds to 5 minutes become a video.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><path d="M17 4L8 17h7l-2 9 9-13h-7z"/></svg>Light mode</h3><p>For slower PCs. It turns itself on when your PC needs it, plus a performance boost and a free-memory button.</p></article>
+    <article class="card hand"><h3><svg class="ico" viewBox="0 0 30 30"><circle cx="13" cy="13" r="7"/><path d="M18 18l7 7"/></svg>Find a setting</h3><p>A search box at the top of the menu. Type a word and jump straight to that setting.</p></article>
+  </div>
+</div></section>
+
 <section class="band" id="watch"><div class="wrap clip">
   <div class="tv"><video src="clip.mp4" poster="clip-poster.jpg" autoplay muted loop playsinline aria-label="A short part of the sketch showcase video"></video></div>
   <div>
@@ -359,8 +376,8 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
   <h2><span class="uline">Get sketch</span></h2>
   <p class="lead" style="margin-bottom:0">Pick the one that matches your game. Each zip has the mod and a "How to install" note inside.</p>
   <div class="get">
-    <article class="card hand"><span class="ver">Newest</span><h3>v1.45 for GD 2.2091</h3><ul><li>Geometry Dash 2.2091 on Windows</li><li>Geode 6 (6.1.0 or newer)</li><li>Everything on this page: accounts, all 15 Sketch Vision looks, Pathfinder and the Black Hole theme</li></ul><a class="btn" href="sketch-v1.45-gd2.2091.zip" download="sketch v1.45 (GD 2.2091).zip">Download v1.45</a></article>
-    <article class="card hand"><span class="ver" style="background:var(--card);border:2px solid var(--ink);color:var(--ink)">Older game</span><h3>v1.2.3 for GD 2.2081</h3><ul><li>Geometry Dash 2.2081 on Windows</li><li>Geode 5 (5.11.2 or newer)</li><li>The last version for 2.2081. No Sketch Vision yet</li></ul><a class="btn alt" href="sketch-v1.2.3-gd2.2081.zip" download="sketch v1.2.3 (GD 2.2081).zip">Download v1.2.3</a></article>
+    <article class="card hand"><span class="ver">Newest</span><h3>v1.501 for GD 2.2091</h3><ul><li>Geometry Dash 2.2091 on Windows</li><li>Geode 6 (6.1.0 or newer)</li><li>Everything on this page: the Practice tab, photo mode, accounts, all 15 Sketch Vision looks, Pathfinder and the Black Hole theme</li></ul><a class="btn" href="sketch-v1.501-gd2.2091.zip" download="sketch v1.501 (GD 2.2091).zip">Download v1.501</a></article>
+    <article class="card hand"><span class="ver" style="background:var(--card);border:2px solid var(--ink);color:var(--ink)">Older game</span><h3>v1.501 for GD 2.2081</h3><ul><li>Geometry Dash 2.2081 on Windows</li><li>Geode 5 (5.11.2 or newer)</li><li>The same newest sketch, with everything on this page</li></ul><a class="btn alt" href="sketch-v1.501-gd2.2081.zip" download="sketch v1.501 (GD 2.2081).zip">Download v1.501</a></article>
   </div>
   <ol class="steps">
     <li class="hand">Install Geode from <a href="https://geode-sdk.org">geode-sdk.org</a> if you don't have it.</li>
@@ -374,6 +391,9 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
 <section class="band" id="changes"><div class="wrap">
   <h2><span class="uline">What's new</span></h2>
   <dl class="log">
+    <dt>v1.501</dt><dd>A new Practice tab: death map, ghost race, practice coach and a daily streak. Photo mode (F10). Beat drawing for Sketch Vision. Much smaller screenshot files. The newest sketch now comes for GD 2.2081 too.</dd>
+    <dt>v1.50</dt><dd>Find a setting. Songs download when you open a level (and can be deleted after). Click Between Frames settings, texture packs, practice path, no ghost trail, no particles, orb size, your icon drawn in the Sketch Vision style, platformer macros, a performance boost and a free-memory button.</dd>
+    <dt>v1.451</dt><dd>Instant replay: press F11 to save the last 30 seconds to 5 minutes as a video. Light mode for slower PCs.</dd>
     <dt>v1.45</dt><dd>Accounts: make one or log in, stay logged in, switch accounts. Connect Discord (optional) to get stuff for your role. Creators get a Versions tab. 12 new Sketch Vision looks (Static, Metallic, Hell, Ray, Chalkboard, Neon, Watercolor, Pixel, Manga, Glitch, Underwater, Matrix) and the secret Dimension Rift. Pathfinder no longer freezes the game.</dd>
     <dt>v1.40</dt><dd>Predict is now Pathfinder and handles wave spam, fast clicks and wrong turns. New Black Hole theme, lots of bug fixes.</dd>
     <dt>v1.3.1</dt><dd>Chalk-dust deaths, no icon over the pause menu, and Sketch Vision in videos and screenshots.</dd>
@@ -382,14 +402,15 @@ footer p{margin:0;font-size:14px;color:var(--soft)}
     <dt>v1.2.9</dt><dd>Pen and Crayon styles. Bright levels keep their colors.</dd>
     <dt>v1.2.8</dt><dd>Sketch Vision is here.</dd>
     <dt>v1.2.4</dt><dd>Moved to Geometry Dash 2.2091 and Geode 6.</dd>
-    <dt>v1.2.3</dt><dd>Hit borders that touch join into one clean shape. Last version for 2.2081.</dd>
+    <dt>v1.2.3</dt><dd>Hit borders that touch join into one clean shape.</dd>
   </dl>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap">
   <h2><span class="uline">Questions</span></h2>
   <details><summary>How do I open the menu?</summary><p>Press Tab in game. You can change the key in the menu under Extra, or in Geode's settings for sketch.</p></details>
-  <details><summary>Which version do I need?</summary><p>On Geometry Dash 2.2091, get v1.45. Still on 2.2081, get v1.2.3. The wrong one won't load.</p></details>
+  <details><summary>Which version do I need?</summary><p>Both are v1.501 with the same features. On Geometry Dash 2.2091, get the 2.2091 one (it needs Geode 6). Still on 2.2081, get the 2.2081 one (it needs Geode 5). The wrong one won't load.</p></details>
+  <details><summary>Does the ghost or the death map count my cheated runs?</summary><p>No. Only runs from the start in normal mode with no hacks and no bot can become your ghost or count as your best.</p></details>
   <details><summary>Does Sketch Vision change the game?</summary><p>No. It only changes how things look. Your progress and safe mode work the same.</p></details>
   <details><summary>Why does my icon have an outline?</summary><p>So you never lose it in busy levels. It goes away when a menu covers the level.</p></details>
   <details><summary>Do I need FFmpeg for videos?</summary><p>Only for the FFmpeg renderer (the best one, with music). The Built-in renderer needs nothing. The Setup report in the Render tab helps you.</p></details>
